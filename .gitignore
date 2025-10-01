@@ -1,0 +1,8 @@
+**/Debug
+**v14
+*.elf
+*.lss
+*.srec
+*.hex
+*.o
+*.atsln
