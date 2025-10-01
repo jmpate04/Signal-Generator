@@ -1,0 +1,68 @@
+LCD MENU TREE
+-------------
+
+Screen is 16x2 chars
+
+Rough idea of main menu appearance:
+	0.0000 Hz 30% 1s
+	A:Frq B:Dut C:Ps  		<- flip between A: B: and C: D: options every few seconds? (will need a timer ISR setup)
+
+main menu
+----------------
+ 00.00 Hz 50% 1s
+C:Pulse D:Output
+----------------
+
+Freq menu
+----------------
+ 000000000.0  Hz
+A:kHz/Hz *:Put .
+B:++        C:--
+D:Apply   #:Back
+----------------
+
+Pulse Menu
+----------------
+ 000000000.0  s 
+A:Toggle *:Put .
+B:++        C:--
+D:Apply   #:Back
+----------------
+
+frequency = 1/period
+period = lowtime + hightime
+lowtime = period - period*dutyCycle
+hightime = period*dutyCycle
+
+
+Main Menu
+	A: Frequency
+		0-9: Input frequency
+		*: Decimal Point
+		A: Backspace
+		B: Cursor left
+		C: Cursor right
+		D: Apply changes
+		#: Back (cancel)
+		
+	B: Duty Cycle
+		0-9: Input duty cycle (%)
+		*: Decimal Point
+		A: Toggle PWM or Square wave (user configured duty or 50% duty)
+		B: Increment duty (nice to have, but optional)
+		C: Decrement duty (nice to have, but optional)
+		D: Apply Changes
+		#: Back (cancel)
+		
+	C: Pulse
+		0-9: Input pulse timing (period length)
+		*: Decimal point
+		A: Toggle pulse function
+		B: Increment timing (nice to have, but optional)
+		C: Decrement timing (nice to have, but optional)
+		D: Apply changes
+		#: Back (cancel)
+		
+	D: Toggle Waveform Output
+		ON: show a blinking cursor somewhere on the LCD in Main menu
+		OFF: show no blinking cursor
